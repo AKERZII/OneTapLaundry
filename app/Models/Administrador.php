@@ -3,22 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Administrador extends Model
 {
     protected $table = 'administradores';
-    
-    /**
-     * Indica si el modelo debe usar timestamps
-     * @var bool
-     */
     public $timestamps = false;
     
-    /**
-     * Los atributos que se pueden asignar masivamente
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'nombres',
         'apellidos',
@@ -26,22 +17,33 @@ class Administrador extends Model
         'usuario',
         'contraseña',
         'rol',
-        'estado'
+        'estado',
+        'imagen'
     ];
 
+    protected $hidden = ['contraseña'];
+
     /**
-     * Los atributos que deben estar ocultos para arrays
-     *
-     * @var array<int, string>
+     * Accesor para la URL de la imagen
      */
-    protected $hidden = [
-        'contraseña'
-    ];
+    public function getImagenUrlAttribute()
+    {
+        if ($this->imagen && Storage::disk('public')->exists($this->imagen)) {
+            return asset('storage/' . $this->imagen);
+        }
+        return asset('img/default-admin.png');
+    }
 
     /**
-     * Get the estado as a human-readable string.
-     *
-     * @return string
+     * Nombre completo
+     */
+    public function getNombreCompletoAttribute()
+    {
+        return trim($this->nombres . ' ' . $this->apellidos);
+    }
+
+    /**
+     * Estado como texto
      */
     public function getEstadoTextoAttribute()
     {
@@ -49,14 +51,12 @@ class Administrador extends Model
     }
 
     /**
-     * Get the estado badge class.
-     *
-     * @return string
+     * Badge de estado
      */
     public function getEstadoBadgeAttribute()
     {
         return $this->estado 
-            ? 'bg-green-100 text-green-800 px-2 py-1 rounded text-xs'
-            : 'bg-red-100 text-red-800 px-2 py-1 rounded text-xs';
+            ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+            : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
     }
 }
