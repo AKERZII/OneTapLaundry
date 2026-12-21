@@ -1,61 +1,55 @@
 @extends('layouts.app')
-
-@section('titulo', 'Tipos de Prenda')
+@section('titulo', 'Tipos de prenda')
 
 @section('contenido')
-<div class="container mx-auto px-4 py-8">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div class="admin-main">
+    <div class="page-head">
         <div>
-            <div class="inline-flex items-center px-4 py-2 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 text-sm font-medium mb-3">
-                Catálogo
-            </div>
-            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">Tipos de Prenda</h1>
-            <p class="text-gray-600 dark:text-gray-400">Prendas que se atienden en la tintorería.</p>
+            <span class="eyebrow">Catálogo</span>
+            <h1>Tipos de prenda</h1>
+            <p>Prendas que se atienden en la tintorería.</p>
         </div>
-        <a href="{{ route('tipo-prendas.create') }}"
-           class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-medium rounded-xl transition-all duration-300">
-            + Nuevo Tipo de Prenda
-        </a>
+        <div class="page-actions">
+            <a href="{{ route('tipo-prendas.create') }}" class="btn btn-gold">Nuevo tipo de prenda</a>
+        </div>
     </div>
 
-    @if(session('success'))
-        <div class="mb-6 bg-green-100 dark:bg-green-900/30 border-l-4 border-green-500 text-green-700 dark:text-green-300 p-4 rounded-r-lg">
-            {{ session('success') }}
-        </div>
-    @endif
+    @include('partials.flash')
 
-    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+    <div class="panel">
         @if($tipoPrendas->count() > 0)
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead class="bg-gray-50 dark:bg-gray-700">
+            <div class="table-responsive">
+                <table class="table-clean">
+                    <thead>
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">ID</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Nombre</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Productos</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Estado</th>
-                            <th class="px-6 py-3 text-right text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Acciones</th>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Productos</th>
+                            <th>Estado</th>
+                            <th style="text-align: right;">Acciones</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody>
                         @foreach($tipoPrendas as $tipoPrenda)
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                                <td class="px-6 py-4 text-sm text-gray-900 dark:text-white">#{{ $tipoPrenda->id }}</td>
-                                <td class="px-6 py-4 text-sm font-semibold text-gray-900 dark:text-white">{{ $tipoPrenda->nombre }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{{ $tipoPrenda->productos()->count() }}</td>
-                                <td class="px-6 py-4">
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $tipoPrenda->estado ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' }}">
-                                        {{ $tipoPrenda->estado_texto }}
+                            <tr>
+                                <td class="tag-code">#{{ $tipoPrenda->id }}</td>
+                                <td><span class="cell-main">{{ $tipoPrenda->nombre }}</span></td>
+                                <td>{{ $tipoPrenda->productos()->count() }}</td>
+                                <td>
+                                    <span class="status {{ $tipoPrenda->estado ? 'is-on' : 'is-off' }}">
+                                        <i></i>{{ $tipoPrenda->estado_texto }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-right text-sm font-medium space-x-3">
-                                    <a href="{{ route('tipo-prendas.show', $tipoPrenda->id) }}" class="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400">Ver</a>
-                                    <a href="{{ route('tipo-prendas.edit', $tipoPrenda->id) }}" class="text-amber-600 hover:text-amber-800 dark:text-amber-400">Editar</a>
-                                    <form action="{{ route('tipo-prendas.destroy', $tipoPrenda->id) }}" method="POST" class="inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-800 dark:text-red-400" onclick="return confirm('¿Eliminar el tipo de prenda {{ $tipoPrenda->nombre }}?')">Eliminar</button>
-                                    </form>
+                                <td>
+                                    <div class="table-actions">
+                                        <a href="{{ route('tipo-prendas.show', $tipoPrenda->id) }}" class="link-action">Ver</a>
+                                        <a href="{{ route('tipo-prendas.edit', $tipoPrenda->id) }}" class="link-action is-muted">Editar</a>
+                                        <form action="{{ route('tipo-prendas.destroy', $tipoPrenda->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="link-action is-danger" onclick="return confirm('¿Eliminar este tipo de prenda?')">Eliminar</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
@@ -63,13 +57,7 @@
                 </table>
             </div>
         @else
-            <div class="p-12 text-center">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white">No hay tipos de prenda registrados</h3>
-                <p class="mt-2 text-gray-500 dark:text-gray-400">Agrega el primer tipo de prenda al catálogo.</p>
-                <a href="{{ route('tipo-prendas.create') }}" class="mt-6 inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl">
-                    Crear tipo de prenda
-                </a>
-            </div>
+            <div class="empty">Todavía no hay tipos de prenda registrados.</div>
         @endif
     </div>
 </div>
