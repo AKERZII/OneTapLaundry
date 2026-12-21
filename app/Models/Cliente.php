@@ -3,31 +3,44 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Cliente extends Model
 {
     protected $table = 'clientes';
     public $timestamps = false;
-    
+
     protected $fillable = [
         'nombres',
-        'apellidos', 
+        'apellidos',
         'correo',
         'direccion',
         'telefono',
-        'imagen'
+        'avatar'  // ← CORREGIDO: la columna en BD se llama 'avatar'
     ];
 
-    public function getImagenUrlAttribute()
+    // Accessors
+    public function getNombreCompletoAttribute()
     {
-        if ($this->imagen && Storage::exists('public/' . $this->imagen)) {
-            return asset('storage/' . $this->imagen);
+        return trim($this->nombres . ' ' . $this->apellidos);
+    }
+
+    public function getAvatarUrlAttribute()  // ← Accessor para la URL
+    {
+        if ($this->avatar && Storage::disk('public')->exists($this->avatar)) {
+            return asset('storage/' . $this->avatar);
         }
         return asset('img/default-avatar.png');
     }
 
-    public function getNombreCompletoAttribute()
+    public function getTieneAvatarAttribute()  // ← Verifica si tiene avatar
     {
-        return $this->nombres . ' ' . $this->apellidos;
+        return !empty($this->avatar) && Storage::disk('public')->exists($this->avatar);
+    }
+
+    // Relaciones
+    public function pedidos()
+    {
+        return $this->hasMany(Pedido::class, 'cliente_id');
     }
 }

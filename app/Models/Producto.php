@@ -9,7 +9,7 @@ class Producto extends Model
 {
     protected $table = 'productos';
     public $timestamps = false;
-    
+
     protected $fillable = [
         'nombre',
         'descripcion',
@@ -20,50 +20,75 @@ class Producto extends Model
         'existencia',
         'descuento',
         'estado',
-        'imagen1',
-        'imagen2',
-        'imagen3'
+        'imagen'  // Columna JSON que almacena array de rutas
     ];
 
-    public function categoria() {
+    protected $casts = [
+        'imagen' => 'array',  // Convierte automáticamente JSON a array
+        'estado' => 'boolean',
+        'precio' => 'float',
+        'descuento' => 'float'
+    ];
+
+    // Relaciones
+    public function categoria()
+    {
         return $this->belongsTo(Categoria::class, 'categoria_id');
     }
-    
-    public function tipoPrenda() {
+
+    public function tipoPrenda()
+    {
         return $this->belongsTo(TipoPrenda::class, 'tipo_prenda_id');
     }
-    
-    public function tipoServicio() {
+
+    public function tipoServicio()
+    {
         return $this->belongsTo(TipoServicio::class, 'tipo_servicio_id');
+    }
+
+    // Accessors para imágenes
+    public function getImagenesUrlAttribute()
+    {
+        if (empty($this->imagen)) {
+            return [
+                asset('img/no-image.png'),
+                asset('img/no-image.png'),
+                asset('img/no-image.png')
+            ];
+        }
+
+        $imagenes = is_array($this->imagen) ? $this->imagen : [];
+        $urls = [];
+
+        for ($i = 0; $i < 3; $i++) {
+            if (isset($imagenes[$i]) && $imagenes[$i] && Storage::disk('public')->exists($imagenes[$i])) {
+                $urls[] = asset('storage/' . $imagenes[$i]);
+            } else {
+                $urls[] = asset('img/no-image.png');
+            }
+        }
+
+        return $urls;
     }
 
     public function getImagen1UrlAttribute()
     {
-        if ($this->imagen1 && Storage::exists('public/' . $this->imagen1)) {
-            return asset('storage/' . $this->imagen1);
-        }
-        return asset('img/no-image.png');
+        return $this->imagenes_url[0];
     }
 
     public function getImagen2UrlAttribute()
     {
-        if ($this->imagen2 && Storage::exists('public/' . $this->imagen2)) {
-            return asset('storage/' . $this->imagen2);
-        }
-        return asset('img/no-image.png');
+        return $this->imagenes_url[1];
     }
 
     public function getImagen3UrlAttribute()
     {
-        if ($this->imagen3 && Storage::exists('public/' . $this->imagen3)) {
-            return asset('storage/' . $this->imagen3);
-        }
-        return asset('img/no-image.png');
+        return $this->imagenes_url[2];
     }
 
     public function getTieneImagenesAttribute()
     {
-        return !empty($this->imagen1) || !empty($this->imagen2) || !empty($this->imagen3);
+        return !empty($this->imagen) && count(array_filter($this->imagen)) > 0;
     }
 
     public function getPrecioFormateadoAttribute()
@@ -81,8 +106,10 @@ class Producto extends Model
         return $this->estado ? 'Activo' : 'Inactivo';
     }
 
-    public function getEstadoColorAttribute()
+    public function getEstadoBadgeAttribute()
     {
-        return $this->estado ? 'green' : 'red';
+        return $this->estado
+            ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+            : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
     }
 }

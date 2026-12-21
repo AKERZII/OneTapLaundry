@@ -14,12 +14,12 @@ trait ImageUploadTrait
         $extension = $file->getClientOriginalExtension();
         $nombre = $tableName . '_' . $recordId . ($suffix ? '_' . $suffix : '') . '.' . $extension;
         $path = $file->storeAs($tableName, $nombre, 'public');
-        
+
         return $path;
     }
 
     /**
-     * Elimina una imagen
+     * Elimina una imagen del storage
      */
     public function deleteImage($path)
     {

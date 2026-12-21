@@ -7,71 +7,66 @@ use Illuminate\Http\Request;
 
 class ColorController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $colores = Color::all();
+        $colores = Color::orderBy('id')->get();
+
         return view('colores.listado', compact('colores'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('colores.formulario');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nombre' => 'required|string|max:100',
-            'codigo_hex' => 'nullable|string|max:7',
-            'estado' => 'required|boolean'
+            'codigo_hex' => ['nullable', 'string', 'regex:/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/'],
+            'estado' => 'required|boolean',
+        ], [
+            'codigo_hex.regex' => 'El código debe ser un color hexadecimal válido (ej. #FFAA00).',
         ]);
 
-        Color::create($request->all());
+        Color::create($validated);
 
         return redirect()->route('colores.index')
             ->with('success', 'Color creado exitosamente.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    public function show($id)
+    {
+        $color = Color::findOrFail($id);
+
+        return view('colores.show', compact('color'));
+    }
+
     public function edit($id)
     {
         $color = Color::findOrFail($id);
+
         return view('colores.edit', compact('color'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, $id)
     {
         $color = Color::findOrFail($id);
-        
-        $request->validate([
+
+        $validated = $request->validate([
             'nombre' => 'required|string|max:100',
-            'codigo_hex' => 'nullable|string|max:7',
-            'estado' => 'required|boolean'
+            'codigo_hex' => ['nullable', 'string', 'regex:/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/'],
+            'estado' => 'required|boolean',
+        ], [
+            'codigo_hex.regex' => 'El código debe ser un color hexadecimal válido (ej. #FFAA00).',
         ]);
 
-        $color->update($request->all());
+        $color->update($validated);
 
         return redirect()->route('colores.index')
             ->with('success', 'Color actualizado exitosamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy($id)
     {
         $color = Color::findOrFail($id);

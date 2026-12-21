@@ -5,7 +5,7 @@
 @section('contenido')
 <section class="py-12 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <!-- Encabezado -->
         <div class="mb-8 text-center md:text-left md:flex md:items-center md:justify-between">
             <div>
@@ -24,14 +24,14 @@
                 </p>
             </div>
             <div class="mt-6 md:mt-0 flex space-x-3">
-                <a href="{{ route('clientes.edit', $cliente->id) }}" 
+                <a href="{{ route('clientes.edit', $cliente->id) }}"
                    class="inline-flex items-center px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                     </svg>
                     Editar
                 </a>
-                <a href="{{ route('clientes.index') }}" 
+                <a href="{{ route('clientes.index') }}"
                    class="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium rounded-xl transition-all duration-300">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
@@ -55,7 +55,7 @@
                                 Foto del Cliente
                             </h3>
                             <div class="relative w-48 h-48 mx-auto rounded-2xl border-4 border-blue-300 dark:border-blue-700 overflow-hidden shadow-lg">
-                                <img src="{{ $cliente->imagen_url }}" 
+                                <img src="{{ $cliente->avatar_url }}"  {{-- CAMBIADO: de imagen_url a avatar_url --}}
                                      alt="{{ $cliente->nombre_completo }}"
                                      class="w-full h-full object-cover">
                             </div>
@@ -65,7 +65,7 @@
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Información -->
+                    <!-- Columna Derecha: Información (sin cambios) -->
                     <div class="md:col-span-2 space-y-6">
                         <!-- Información Personal -->
                         <div class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-gray-200 dark:border-gray-700">
@@ -75,7 +75,7 @@
                                 </svg>
                                 Información Personal
                             </h3>
-                            
+
                             <div class="grid grid-cols-2 gap-6">
                                 <div>
                                     <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Nombres</p>
@@ -97,7 +97,7 @@
                                 </svg>
                                 Contacto
                             </h3>
-                            
+
                             <div class="grid grid-cols-2 gap-6">
                                 <div>
                                     <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Correo Electrónico</p>
@@ -118,7 +118,7 @@
                                 </svg>
                                 Dirección
                             </h3>
-                            
+
                             <div>
                                 <p class="text-lg text-gray-900 dark:text-white whitespace-pre-line">
                                     {{ $cliente->direccion ?? 'No especificada' }}

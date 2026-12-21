@@ -5,7 +5,7 @@
 @section('contenido')
 <section class="py-12 bg-gradient-to-br from-green-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <!-- Encabezado -->
         <div class="mb-8 text-center md:text-left md:flex md:items-center md:justify-between">
             <div>
@@ -16,23 +16,17 @@
                     </svg>
                     Detalles del Producto
                 </div>
-                <h1 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-2">
-                    {{ $producto->nombre }}
-                </h1>
-                <p class="text-lg text-gray-600 dark:text-gray-400">
-                    Información completa del producto #{{ $producto->id }}
-                </p>
+                <h1 class="text-4xl font-extrabold text-gray-900 dark:text-white mb-2">{{ $producto->nombre }}</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400">Información completa del producto #{{ $producto->id }}</p>
             </div>
             <div class="mt-6 md:mt-0 flex space-x-3">
-                <a href="{{ route('productos.edit', $producto->id) }}" 
-                   class="inline-flex items-center px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
+                <a href="{{ route('productos.edit', $producto->id) }}" class="inline-flex items-center px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                     </svg>
                     Editar
                 </a>
-                <a href="{{ route('productos.index') }}" 
-                   class="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium rounded-xl transition-all duration-300">
+                <a href="{{ route('productos.index') }}" class="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium rounded-xl transition-all duration-300">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -41,7 +35,7 @@
             </div>
         </div>
 
-        <!-- Contenido - SOLO VISUALIZACIÓN -->
+        <!-- Contenido -->
         <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden">
             <div class="p-8">
                 <div class="grid lg:grid-cols-3 gap-8">
@@ -54,73 +48,58 @@
                                 </svg>
                                 Galería de Imágenes
                             </h3>
-                            
+
                             <!-- Imagen principal grande -->
                             <div class="mb-4">
                                 <div class="relative w-full h-64 rounded-xl border-4 border-green-500 dark:border-green-700 overflow-hidden shadow-xl">
-                                    <img id="mainImage" 
-                                         src="{{ $producto->imagen1_url }}" 
+                                    <img id="mainImage"
+                                         src="{{ $producto->imagen1_url }}"
                                          alt="{{ $producto->nombre }}"
                                          class="w-full h-full object-cover">
                                 </div>
                             </div>
-                            
+
                             <!-- Miniaturas -->
                             <div class="grid grid-cols-3 gap-3">
                                 <div class="relative h-20 rounded-lg border-2 border-green-300 dark:border-green-700 overflow-hidden cursor-pointer hover:border-green-600 transition-all transform hover:scale-105"
                                      onclick="document.getElementById('mainImage').src='{{ $producto->imagen1_url }}'">
-                                    <img src="{{ $producto->imagen1_url }}" 
-                                         alt="Imagen 1"
-                                         class="w-full h-full object-cover">
+                                    <img src="{{ $producto->imagen1_url }}" alt="Imagen 1" class="w-full h-full object-cover">
                                 </div>
                                 <div class="relative h-20 rounded-lg border-2 border-gray-300 dark:border-gray-700 overflow-hidden cursor-pointer hover:border-green-600 transition-all transform hover:scale-105"
                                      onclick="document.getElementById('mainImage').src='{{ $producto->imagen2_url }}'">
-                                    <img src="{{ $producto->imagen2_url }}" 
-                                         alt="Imagen 2"
-                                         class="w-full h-full object-cover">
+                                    <img src="{{ $producto->imagen2_url }}" alt="Imagen 2" class="w-full h-full object-cover">
                                 </div>
                                 <div class="relative h-20 rounded-lg border-2 border-gray-300 dark:border-gray-700 overflow-hidden cursor-pointer hover:border-green-600 transition-all transform hover:scale-105"
                                      onclick="document.getElementById('mainImage').src='{{ $producto->imagen3_url }}'">
-                                    <img src="{{ $producto->imagen3_url }}" 
-                                         alt="Imagen 3"
-                                         class="w-full h-full object-cover">
+                                    <img src="{{ $producto->imagen3_url }}" alt="Imagen 3" class="w-full h-full object-cover">
                                 </div>
                             </div>
-                            
-                            @if(!$producto->tiene_imagenes)
-                                <div class="mt-4 text-center p-4 bg-yellow-50 dark:bg-yellow-900/30 rounded-xl">
-                                    <p class="text-sm text-yellow-700 dark:text-yellow-300">
-                                        Este producto no tiene imágenes disponibles.
-                                    </p>
-                                </div>
-                            @endif
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Información del producto -->
+                    <!-- Columna Derecha: Información -->
                     <div class="lg:col-span-2 space-y-6">
                         <!-- Estado y categorías -->
                         <div class="flex flex-wrap gap-3 mb-4">
-                            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold
-                                {{ $producto->estado ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' }}">
+                            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold {{ $producto->estado_badge }}">
                                 <span class="w-2 h-2 rounded-full mr-2 {{ $producto->estado ? 'bg-green-600' : 'bg-red-600' }}"></span>
                                 {{ $producto->estado_texto }}
                             </span>
-                            
+
                             <span class="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full text-sm font-semibold">
                                 <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
                                 </svg>
                                 {{ $producto->categoria->nombre ?? 'Sin categoría' }}
                             </span>
-                            
+
                             <span class="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 rounded-full text-sm font-semibold">
                                 <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M4 3a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM6 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM5 11a2 2 0 012-2h6a2 2 0 012 2v3a2 2 0 01-2 2H7a2 2 0 01-2-2v-3z"/>
                                 </svg>
                                 {{ $producto->tipoPrenda->nombre ?? 'Sin tipo' }}
                             </span>
-                            
+
                             @if($producto->tipoServicio)
                                 <span class="inline-flex items-center px-4 py-2 bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200 rounded-full text-sm font-semibold">
                                     <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -148,24 +127,18 @@
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-green-200 dark:border-green-800 text-center">
                                 <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Precio</p>
-                                <p class="text-3xl font-bold text-green-600 dark:text-green-400">
-                                    {{ $producto->precio_formateado }}
-                                </p>
+                                <p class="text-3xl font-bold text-green-600 dark:text-green-400">{{ $producto->precio_formateado }}</p>
                             </div>
-                            
+
                             <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-blue-200 dark:border-blue-800 text-center">
                                 <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Stock Disponible</p>
-                                <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                                    {{ $producto->existencia }}
-                                </p>
+                                <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ $producto->existencia }}</p>
                                 <p class="text-xs text-gray-500 mt-1">unidades</p>
                             </div>
-                            
+
                             <div class="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-purple-200 dark:border-purple-800 text-center">
                                 <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Descuento</p>
-                                <p class="text-3xl font-bold text-purple-600 dark:text-purple-400">
-                                    {{ $producto->descuento_formateado }}
-                                </p>
+                                <p class="text-3xl font-bold text-purple-600 dark:text-purple-400">{{ $producto->descuento_formateado }}</p>
                                 @if($producto->descuento > 0)
                                     <p class="text-xs text-green-600 dark:text-green-400 mt-1">
                                         Precio final: ${{ number_format($producto->precio * (1 - $producto->descuento/100), 2) }}
@@ -182,7 +155,7 @@
                                 </svg>
                                 Información del Producto
                             </h3>
-                            
+
                             <div class="grid grid-cols-2 gap-4 text-sm">
                                 <div>
                                     <p class="text-gray-500 dark:text-gray-400">ID de Producto</p>

@@ -5,7 +5,7 @@
 @section('contenido')
 <section class="py-12 bg-gradient-to-br from-green-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <!-- Encabezado -->
         <div class="mb-10 text-center md:text-left md:flex md:items-center md:justify-between">
             <div>
@@ -23,8 +23,7 @@
                     Completa el formulario para agregar un nuevo producto o servicio
                 </p>
             </div>
-            <a href="{{ route('productos.index') }}" 
-               class="mt-6 md:mt-0 inline-flex items-center px-6 py-3 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl shadow-lg text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
+            <a href="{{ route('productos.index') }}" class="mt-6 md:mt-0 inline-flex items-center px-6 py-3 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl shadow-lg text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
@@ -35,7 +34,7 @@
         <!-- Formulario -->
         <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-3xl">
             <div class="p-8 md:p-10">
-                
+
                 @if($errors->any())
                     <div class="mb-8 bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 border-l-8 border-red-500 rounded-2xl p-6 animate-pulse">
                         <div class="flex items-start">
@@ -56,10 +55,9 @@
                     </div>
                 @endif
 
-                <!-- IMPORTANTE: enctype="multipart/form-data" -->
                 <form action="{{ route('productos.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
                     @csrf
-                    
+
                     <div class="grid lg:grid-cols-3 gap-8">
                         <!-- Columna Izquierda: Información del producto -->
                         <div class="lg:col-span-2 space-y-6">
@@ -71,23 +69,17 @@
                                     </svg>
                                     Información Básica
                                 </h3>
-                                
+
                                 <!-- Nombre -->
                                 <div class="mb-6">
-                                    <label for="nombre" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                        Nombre del Producto <span class="text-red-500 text-lg">*</span>
-                                    </label>
+                                    <label for="nombre" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Nombre del Producto <span class="text-red-500 text-lg">*</span></label>
                                     <div class="relative group">
                                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                             <svg class="h-5 w-5 text-green-500 group-focus-within:text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                                 <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-4a1 1 0 01-1-1v-4a1 1 0 00-1-1H8a1 1 0 00-1 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4z" clip-rule="evenodd"/>
                                             </svg>
                                         </div>
-                                        <input type="text" 
-                                               id="nombre" 
-                                               name="nombre" 
-                                               value="{{ old('nombre') }}"
-                                               required
+                                        <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" required
                                                class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all group-hover:border-green-300"
                                                placeholder="Ej: Lavado en seco premium">
                                     </div>
@@ -95,18 +87,14 @@
 
                                 <!-- Descripción -->
                                 <div>
-                                    <label for="descripcion" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                        Descripción
-                                    </label>
-                                    <textarea id="descripcion" 
-                                              name="descripcion" 
-                                              rows="4"
+                                    <label for="descripcion" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Descripción</label>
+                                    <textarea id="descripcion" name="descripcion" rows="4"
                                               class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all resize-none"
                                               placeholder="Describe el producto o servicio...">{{ old('descripcion') }}</textarea>
                                 </div>
                             </div>
 
-                            <!-- Card Categorías y Tipos (SELECTS DINÁMICOS) -->
+                            <!-- Card Categorías y Tipos -->
                             <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-blue-200 dark:border-blue-800">
                                 <h3 class="text-xl font-bold text-blue-800 dark:text-blue-300 mb-6 flex items-center">
                                     <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -114,23 +102,18 @@
                                     </svg>
                                     Clasificación
                                 </h3>
-                                
+
                                 <div class="grid md:grid-cols-3 gap-6">
-                                    <!-- Categoría - SELECT DINÁMICO -->
+                                    <!-- Categoría -->
                                     <div>
-                                        <label for="categoria_id" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Categoría <span class="text-red-500 text-lg">*</span>
-                                        </label>
+                                        <label for="categoria_id" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Categoría <span class="text-red-500 text-lg">*</span></label>
                                         <div class="relative group">
                                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                                 <svg class="h-5 w-5 text-blue-500 group-focus-within:text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                                                     <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
                                                 </svg>
                                             </div>
-                                            <select id="categoria_id" 
-                                                    name="categoria_id"
-                                                    required
-                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300">
+                                            <select id="categoria_id" name="categoria_id" required class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300">
                                                 <option value="" disabled {{ old('categoria_id') ? '' : 'selected' }}>Selecciona una categoría</option>
                                                 @foreach($categorias as $categoria)
                                                     <option value="{{ $categoria->id }}" {{ old('categoria_id') == $categoria->id ? 'selected' : '' }}>
@@ -146,21 +129,16 @@
                                         </div>
                                     </div>
 
-                                    <!-- Tipo de Prenda - SELECT DINÁMICO -->
+                                    <!-- Tipo de Prenda -->
                                     <div>
-                                        <label for="tipo_prenda_id" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Tipo de Prenda <span class="text-red-500 text-lg">*</span>
-                                        </label>
+                                        <label for="tipo_prenda_id" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Tipo de Prenda <span class="text-red-500 text-lg">*</span></label>
                                         <div class="relative group">
                                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                                 <svg class="h-5 w-5 text-blue-500 group-focus-within:text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                                                     <path d="M4 3a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM6 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM5 11a2 2 0 012-2h6a2 2 0 012 2v3a2 2 0 01-2 2H7a2 2 0 01-2-2v-3z"/>
                                                 </svg>
                                             </div>
-                                            <select id="tipo_prenda_id" 
-                                                    name="tipo_prenda_id"
-                                                    required
-                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300">
+                                            <select id="tipo_prenda_id" name="tipo_prenda_id" required class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300">
                                                 <option value="" disabled {{ old('tipo_prenda_id') ? '' : 'selected' }}>Selecciona un tipo</option>
                                                 @foreach($tipoPrendas as $tipoPrenda)
                                                     <option value="{{ $tipoPrenda->id }}" {{ old('tipo_prenda_id') == $tipoPrenda->id ? 'selected' : '' }}>
@@ -176,20 +154,16 @@
                                         </div>
                                     </div>
 
-                                    <!-- Tipo de Servicio - SELECT DINÁMICO -->
+                                    <!-- Tipo de Servicio -->
                                     <div>
-                                        <label for="tipo_servicio_id" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Tipo de Servicio
-                                        </label>
+                                        <label for="tipo_servicio_id" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Tipo de Servicio</label>
                                         <div class="relative group">
                                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                                 <svg class="h-5 w-5 text-blue-500 group-focus-within:text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                                                     <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"/>
                                                 </svg>
                                             </div>
-                                            <select id="tipo_servicio_id" 
-                                                    name="tipo_servicio_id"
-                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300">
+                                            <select id="tipo_servicio_id" name="tipo_servicio_id" class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300">
                                                 <option value="" selected>Sin servicio específico</option>
                                                 @foreach($tipoServicios as $tipoServicio)
                                                     <option value="{{ $tipoServicio->id }}" {{ old('tipo_servicio_id') == $tipoServicio->id ? 'selected' : '' }}>
@@ -216,24 +190,16 @@
                                     </svg>
                                     Precio y Stock
                                 </h3>
-                                
+
                                 <div class="grid md:grid-cols-3 gap-6">
                                     <!-- Precio -->
                                     <div>
-                                        <label for="precio" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Precio <span class="text-red-500 text-lg">*</span>
-                                        </label>
+                                        <label for="precio" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Precio <span class="text-red-500 text-lg">*</span></label>
                                         <div class="relative group">
                                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                                 <span class="text-purple-500 font-bold">$</span>
                                             </div>
-                                            <input type="number" 
-                                                   id="precio" 
-                                                   name="precio" 
-                                                   value="{{ old('precio') }}"
-                                                   required
-                                                   step="0.01"
-                                                   min="0"
+                                            <input type="number" id="precio" name="precio" value="{{ old('precio') }}" required step="0.01" min="0"
                                                    class="w-full pl-8 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all group-hover:border-purple-300"
                                                    placeholder="0.00">
                                         </div>
@@ -241,9 +207,7 @@
 
                                     <!-- Existencia -->
                                     <div>
-                                        <label for="existencia" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Stock <span class="text-red-500 text-lg">*</span>
-                                        </label>
+                                        <label for="existencia" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Stock <span class="text-red-500 text-lg">*</span></label>
                                         <div class="relative group">
                                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                                 <svg class="h-5 w-5 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
@@ -251,12 +215,7 @@
                                                     <path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clip-rule="evenodd"/>
                                                 </svg>
                                             </div>
-                                            <input type="number" 
-                                                   id="existencia" 
-                                                   name="existencia" 
-                                                   value="{{ old('existencia') }}"
-                                                   required
-                                                   min="0"
+                                            <input type="number" id="existencia" name="existencia" value="{{ old('existencia') }}" required min="0"
                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all group-hover:border-purple-300"
                                                    placeholder="0">
                                         </div>
@@ -264,17 +223,9 @@
 
                                     <!-- Descuento -->
                                     <div>
-                                        <label for="descuento" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Descuento (%)
-                                        </label>
+                                        <label for="descuento" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Descuento (%)</label>
                                         <div class="relative group">
-                                            <input type="number" 
-                                                   id="descuento" 
-                                                   name="descuento" 
-                                                   value="{{ old('descuento', 0) }}"
-                                                   step="0.01"
-                                                   min="0"
-                                                   max="100"
+                                            <input type="number" id="descuento" name="descuento" value="{{ old('descuento', 0) }}" step="0.01" min="0" max="100"
                                                    class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all group-hover:border-purple-300"
                                                    placeholder="0">
                                             <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -293,27 +244,17 @@
                                     </svg>
                                     Estado del Producto
                                 </h3>
-                                
+
                                 <div class="flex items-center space-x-8">
                                     <label class="flex items-center p-4 bg-white dark:bg-gray-700 rounded-xl border-2 border-green-200 dark:border-green-800 hover:border-green-500 transition-all cursor-pointer">
-                                        <input type="radio" 
-                                               name="estado" 
-                                               value="1" 
-                                               {{ old('estado', 1) == 1 ? 'checked' : '' }}
-                                               required
-                                               class="h-5 w-5 text-green-600 focus:ring-green-500 border-gray-300 dark:border-gray-600">
+                                        <input type="radio" name="estado" value="1" {{ old('estado', 1) == 1 ? 'checked' : '' }} required class="h-5 w-5 text-green-600 focus:ring-green-500 border-gray-300 dark:border-gray-600">
                                         <span class="ml-3 text-gray-700 dark:text-gray-300 font-medium">
                                             <span class="block text-lg">Activo</span>
                                             <span class="text-xs text-gray-500">Producto disponible para la venta</span>
                                         </span>
                                     </label>
                                     <label class="flex items-center p-4 bg-white dark:bg-gray-700 rounded-xl border-2 border-red-200 dark:border-red-800 hover:border-red-500 transition-all cursor-pointer">
-                                        <input type="radio" 
-                                               name="estado" 
-                                               value="0"
-                                               {{ old('estado') == 0 ? 'checked' : '' }}
-                                               required
-                                               class="h-5 w-5 text-red-600 focus:ring-red-500 border-gray-300 dark:border-gray-600">
+                                        <input type="radio" name="estado" value="0" {{ old('estado') == 0 ? 'checked' : '' }} required class="h-5 w-5 text-red-600 focus:ring-red-500 border-gray-300 dark:border-gray-600">
                                         <span class="ml-3 text-gray-700 dark:text-gray-300 font-medium">
                                             <span class="block text-lg">Inactivo</span>
                                             <span class="text-xs text-gray-500">Producto no disponible</span>
@@ -323,165 +264,77 @@
                             </div>
                         </div>
 
-                        <!-- Columna Derecha: 3 Imágenes REQUIRED -->
-                        <div class="lg:col-span-1 space-y-6">
-                            <!-- Imagen 1 - Principal -->
-                            <div class="bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-amber-200 dark:border-amber-800">
-                                <h3 class="text-lg font-bold text-amber-800 dark:text-amber-300 mb-4 flex items-center">
-                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <!-- Columna Derecha: Imágenes -->
+                        <div class="lg:col-span-1">
+                            <div class="bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-amber-200 dark:border-amber-800 sticky top-24">
+                                <h3 class="text-xl font-bold text-amber-800 dark:text-amber-300 mb-6 flex items-center">
+                                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
                                     </svg>
-                                    Imagen Principal
+                                    Imágenes del Producto
                                 </h3>
-                                
-                                <div class="space-y-4">
-                                    <!-- Preview -->
-                                    <div class="flex justify-center">
-                                        <div id="preview1" class="relative w-full h-48 rounded-xl border-4 border-dashed border-amber-300 dark:border-amber-700 bg-gray-50 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                                            <img id="imgPreview1" src="#" alt="Vista previa" class="hidden w-full h-full object-cover">
-                                            <div id="placeholder1" class="text-center p-4">
-                                                <svg class="mx-auto h-12 w-12 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                                <div class="space-y-6">
+                                    <!-- Preview de múltiples imágenes -->
+                                    <div class="grid grid-cols-3 gap-3" id="previewsContainer">
+                                        <div class="relative h-32 rounded-xl border-4 border-dashed border-amber-300 dark:border-amber-700 bg-gray-50 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
+                                            <div class="text-center p-2" id="placeholder1">
+                                                <svg class="mx-auto h-8 w-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                                 </svg>
-                                                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                                                    Vista previa
-                                                </p>
+                                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Img 1</p>
                                             </div>
+                                            <img id="imgPreview1" src="#" alt="Preview 1" class="hidden absolute inset-0 w-full h-full object-cover">
+                                        </div>
+                                        <div class="relative h-32 rounded-xl border-4 border-dashed border-amber-300 dark:border-amber-700 bg-gray-50 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
+                                            <div class="text-center p-2" id="placeholder2">
+                                                <svg class="mx-auto h-8 w-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                                </svg>
+                                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Img 2</p>
+                                            </div>
+                                            <img id="imgPreview2" src="#" alt="Preview 2" class="hidden absolute inset-0 w-full h-full object-cover">
+                                        </div>
+                                        <div class="relative h-32 rounded-xl border-4 border-dashed border-amber-300 dark:border-amber-700 bg-gray-50 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
+                                            <div class="text-center p-2" id="placeholder3">
+                                                <svg class="mx-auto h-8 w-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                                </svg>
+                                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Img 3</p>
+                                            </div>
+                                            <img id="imgPreview3" src="#" alt="Preview 3" class="hidden absolute inset-0 w-full h-full object-cover">
                                         </div>
                                     </div>
 
-                                    <!-- Input file -->
+                                    <!-- Input file para múltiples imágenes -->
                                     <div>
-                                        <label for="imagen1" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Seleccionar imagen <span class="text-red-500 text-lg">*</span>
+                                        <label for="imagenes" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
+                                            Seleccionar imágenes <span class="text-red-500 text-lg">*</span>
                                         </label>
                                         <div class="relative group">
-                                            <input type="file" 
-                                                   id="imagen1" 
-                                                   name="imagen1" 
-                                                   accept="image/jpeg,image/png,image/jpg"
-                                                   required
-                                                   class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                                   onchange="previewImage(this, 'imgPreview1', 'placeholder1')">
+                                            <input type="file" id="imagenes" name="imagenes[]" multiple accept="image/jpeg,image/png,image/jpg" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="previewMultipleImages(this)">
                                             <div class="w-full px-4 py-3 bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 dark:border-amber-700 rounded-xl text-amber-700 dark:text-amber-300 font-medium flex items-center justify-center group-hover:bg-amber-100 dark:group-hover:bg-amber-900/50 transition-all">
                                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                                                 </svg>
-                                                Subir imagen principal
+                                                Subir imágenes (máx 3)
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Imagen 2 -->
-                            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-blue-200 dark:border-blue-800">
-                                <h3 class="text-lg font-bold text-blue-800 dark:text-blue-300 mb-4 flex items-center">
-                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
-                                    </svg>
-                                    Imagen 2
-                                </h3>
-                                
-                                <div class="space-y-4">
-                                    <div class="flex justify-center">
-                                        <div id="preview2" class="relative w-full h-40 rounded-xl border-4 border-dashed border-blue-300 dark:border-blue-700 bg-gray-50 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                                            <img id="imgPreview2" src="#" alt="Vista previa" class="hidden w-full h-full object-cover">
-                                            <div id="placeholder2" class="text-center p-4">
-                                                <svg class="mx-auto h-10 w-10 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                                </svg>
-                                                <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                                                    Segunda imagen
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label for="imagen2" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Seleccionar imagen <span class="text-red-500 text-lg">*</span>
-                                        </label>
-                                        <div class="relative group">
-                                            <input type="file" 
-                                                   id="imagen2" 
-                                                   name="imagen2" 
-                                                   accept="image/jpeg,image/png,image/jpg"
-                                                   required
-                                                   class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                                   onchange="previewImage(this, 'imgPreview2', 'placeholder2')">
-                                            <div class="w-full px-4 py-3 bg-blue-50 dark:bg-blue-900/30 border-2 border-blue-300 dark:border-blue-700 rounded-xl text-blue-700 dark:text-blue-300 font-medium flex items-center justify-center group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-all">
-                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                                                </svg>
-                                                Subir imagen 2
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Imagen 3 -->
-                            <div class="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-700 dark:to-gray-800 p-6 rounded-2xl border-2 border-purple-200 dark:border-purple-800">
-                                <h3 class="text-lg font-bold text-purple-800 dark:text-purple-300 mb-4 flex items-center">
-                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z"/>
-                                        <path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clip-rule="evenodd"/>
-                                    </svg>
-                                    Imagen 3
-                                </h3>
-                                
-                                <div class="space-y-4">
-                                    <div class="flex justify-center">
-                                        <div id="preview3" class="relative w-full h-40 rounded-xl border-4 border-dashed border-purple-300 dark:border-purple-700 bg-gray-50 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                                            <img id="imgPreview3" src="#" alt="Vista previa" class="hidden w-full h-full object-cover">
-                                            <div id="placeholder3" class="text-center p-4">
-                                                <svg class="mx-auto h-10 w-10 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                                </svg>
-                                                <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                                                    Tercera imagen
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label for="imagen3" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
-                                            Seleccionar imagen <span class="text-red-500 text-lg">*</span>
-                                        </label>
-                                        <div class="relative group">
-                                            <input type="file" 
-                                                   id="imagen3" 
-                                                   name="imagen3" 
-                                                   accept="image/jpeg,image/png,image/jpg"
-                                                   required
-                                                   class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                                   onchange="previewImage(this, 'imgPreview3', 'placeholder3')">
-                                            <div class="w-full px-4 py-3 bg-purple-50 dark:bg-purple-900/30 border-2 border-purple-300 dark:border-purple-700 rounded-xl text-purple-700 dark:text-purple-300 font-medium flex items-center justify-center group-hover:bg-purple-100 dark:group-hover:bg-purple-900/50 transition-all">
-                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                                                </svg>
-                                                Subir imagen 3
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Nota informativa -->
-                            <div class="bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 p-4 rounded-xl border-2 border-gray-300 dark:border-gray-600">
-                                <div class="flex items-start">
-                                    <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-                                    </svg>
-                                    <div>
-                                        <p class="text-sm font-bold text-gray-800 dark:text-gray-200">
-                                            Las 3 imágenes son obligatorias
+                                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                                            Formatos: JPG, PNG, JPEG. Máximo 2MB por imagen. Debes seleccionar exactamente 3 imágenes.
                                         </p>
-                                        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                                            Formatos permitidos: JPG, PNG, JPEG. Tamaño máximo: 2MB por imagen.
-                                        </p>
+                                    </div>
+
+                                    <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
+                                        <div class="flex items-start">
+                                            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                            </svg>
+                                            <div>
+                                                <p class="text-sm font-bold text-blue-800 dark:text-blue-300">Las 3 imágenes son obligatorias</p>
+                                                <p class="text-xs text-blue-600 dark:text-blue-400 mt-1">Selecciona exactamente 3 imágenes para el producto.</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -490,12 +343,10 @@
 
                     <!-- Botones de acción -->
                     <div class="flex flex-col sm:flex-row justify-end gap-4 pt-8 border-t-2 border-gray-200 dark:border-gray-700">
-                        <a href="{{ route('productos.index') }}" 
-                           class="px-8 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg text-center">
+                        <a href="{{ route('productos.index') }}" class="px-8 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg text-center">
                             Cancelar
                         </a>
-                        <button type="submit" 
-                                class="px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl flex items-center justify-center">
+                        <button type="submit" class="px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl flex items-center justify-center">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
                             </svg>
@@ -509,23 +360,36 @@
 </section>
 
 <script>
-function previewImage(input, imgId, placeholderId) {
-    const preview = document.getElementById(imgId);
-    const placeholder = document.getElementById(placeholderId);
-    
-    if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        
-        reader.onload = function(e) {
-            preview.src = e.target.result;
-            preview.classList.remove('hidden');
-            placeholder.classList.add('hidden');
+function previewMultipleImages(input) {
+    const files = input.files;
+    const previews = [
+        { img: 'imgPreview1', placeholder: 'placeholder1' },
+        { img: 'imgPreview2', placeholder: 'placeholder2' },
+        { img: 'imgPreview3', placeholder: 'placeholder3' }
+    ];
+
+    // Limpiar todas las previsualizaciones
+    previews.forEach(p => {
+        document.getElementById(p.img).classList.add('hidden');
+        document.getElementById(p.placeholder).classList.remove('hidden');
+    });
+
+    if (files.length > 3) {
+        alert('Solo puedes seleccionar hasta 3 imágenes');
+        input.value = '';
+        return;
+    }
+
+    for (let i = 0; i < files.length; i++) {
+        if (i < 3) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById(previews[i].img).src = e.target.result;
+                document.getElementById(previews[i].img).classList.remove('hidden');
+                document.getElementById(previews[i].placeholder).classList.add('hidden');
+            }
+            reader.readAsDataURL(files[i]);
         }
-        
-        reader.readAsDataURL(input.files[0]);
-    } else {
-        preview.classList.add('hidden');
-        placeholder.classList.remove('hidden');
     }
 }
 </script>

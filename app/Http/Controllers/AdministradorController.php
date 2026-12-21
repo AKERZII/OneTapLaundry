@@ -4,26 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Models\Administrador;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Traits\ImageUploadTrait;
+use Illuminate\Support\Facades\Storage;
 
 class AdministradorController extends Controller
 {
-    use ImageUploadTrait;
-
-    const TABLE_NAME = 'administradores';
-
     /**
-     * Listado de administradores
+     * LISTADO - Muestra todos los administradores
      */
     public function index()
     {
-        $administradores = Administrador::all();
+        $administradores = Administrador::orderBy('id')->get();
+
         return view('administradores.listado', compact('administradores'));
     }
 
     /**
-     * Formulario de creación
+     * FORMULARIO CREAR - Muestra el formulario para nuevo administrador
      */
     public function create()
     {
@@ -31,145 +29,138 @@ class AdministradorController extends Controller
     }
 
     /**
-     * Guardar nuevo administrador
+     * GUARDAR - Procesa el formulario de creación
      */
     public function store(Request $request)
     {
-        // Validación
-        $request->validate([
+        $validated = $request->validate([
             'nombres' => 'required|string|max:100',
             'apellidos' => 'required|string|max:100',
-            'correo' => 'required|email|unique:administradores,correo|max:150',
-            'usuario' => 'required|string|unique:administradores,usuario|max:50',
+            'correo' => 'required|email|max:150|unique:administradores,correo',
+            'usuario' => 'required|string|max:50|unique:administradores,usuario',
             'contraseña' => 'required|string|min:8',
             'confirmar_contraseña' => 'required|same:contraseña',
             'rol' => 'required|string|max:50',
             'estado' => 'required|in:0,1',
-            'imagen' => 'required|image|mimes:jpeg,png,jpg|max:2048'
+            'imagen' => 'required|image|mimes:jpeg,png,jpg|max:2048',
         ], [
-            'imagen.required' => 'La foto del administrador es obligatoria',
-            'imagen.image' => 'El archivo debe ser una imagen',
-            'imagen.mimes' => 'La imagen debe ser JPG, PNG o JPEG',
-            'imagen.max' => 'La imagen no debe exceder 2MB',
-            'contraseña.min' => 'La contraseña debe tener al menos 8 caracteres',
-            'confirmar_contraseña.same' => 'Las contraseñas no coinciden',
-            'correo.unique' => 'Este correo ya está registrado',
-            'usuario.unique' => 'Este usuario ya está en uso'
+            'confirmar_contraseña.same' => 'Las contraseñas no coinciden.',
+            'imagen.required' => 'La foto del administrador es obligatoria.',
         ]);
 
-        // Crear administrador
-        $administrador = Administrador::create([
-            'nombres' => $request->nombres,
-            'apellidos' => $request->apellidos,
-            'correo' => $request->correo,
-            'usuario' => $request->usuario,
-            'contraseña' => Hash::make($request->contraseña),
-            'rol' => $request->rol,
-            'estado' => $request->estado
-        ]);
+        $data = [
+            'nombres' => $validated['nombres'],
+            'apellidos' => $validated['apellidos'],
+            'correo' => $validated['correo'],
+            'usuario' => $validated['usuario'],
+            'contraseña' => Hash::make($validated['contraseña']),
+            'rol' => $validated['rol'],
+            'estado' => $validated['estado'],
+        ];
 
-        // Subir imagen con formato: administradores_ID.jpg
+        // Guardar imagen en columna 'avatar'
         if ($request->hasFile('imagen')) {
-            $path = $this->uploadImage(
-                $request->file('imagen'),
-                self::TABLE_NAME,
-                $administrador->id
-            );
-            
-            $administrador->update(['imagen' => $path]);
+            $data['avatar'] = $request->file('imagen')->store('administradores', 'public');
         }
+
+        Administrador::create($data);
 
         return redirect()->route('administradores.index')
             ->with('success', 'Administrador creado exitosamente.');
     }
 
     /**
-     * Ver detalle del administrador
+     * DETALLE - Muestra la información de un administrador específico
      */
-    public function show($id)
+    public function show(Administrador $administrador)
     {
-        $administrador = Administrador::findOrFail($id);
         return view('administradores.show', compact('administrador'));
     }
 
     /**
-     * Formulario de edición
+     * EDITAR - Muestra el formulario de edición
      */
-    public function edit($id)
+    public function edit(Administrador $administrador)
     {
-        $administrador = Administrador::findOrFail($id);
         return view('administradores.edit', compact('administrador'));
     }
 
     /**
-     * Actualizar administrador
+     * ACTUALIZAR - Procesa el formulario de edición
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Administrador $administrador)
     {
-        $administrador = Administrador::findOrFail($id);
-        
-        // Validación
-        $request->validate([
+        $validated = $request->validate([
             'nombres' => 'required|string|max:100',
             'apellidos' => 'required|string|max:100',
             'correo' => 'required|email|max:150|unique:administradores,correo,' . $administrador->id,
             'usuario' => 'required|string|max:50|unique:administradores,usuario,' . $administrador->id,
+            'contraseña' => 'nullable|string|min:8',
+            'confirmar_contraseña' => 'nullable|required_with:contraseña|same:contraseña',
             'rol' => 'required|string|max:50',
             'estado' => 'required|in:0,1',
-            'imagen' => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
+            'imagen' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+        ], [
+            'confirmar_contraseña.same' => 'Las contraseñas no coinciden.',
         ]);
 
-        // Actualizar datos
-        $administrador->update([
-            'nombres' => $request->nombres,
-            'apellidos' => $request->apellidos,
-            'correo' => $request->correo,
-            'usuario' => $request->usuario,
-            'rol' => $request->rol,
-            'estado' => $request->estado
-        ]);
+        $data = [
+            'nombres' => $validated['nombres'],
+            'apellidos' => $validated['apellidos'],
+            'correo' => $validated['correo'],
+            'usuario' => $validated['usuario'],
+            'rol' => $validated['rol'],
+            'estado' => $validated['estado'],
+        ];
 
-        // Actualizar contraseña si se proporciona
+        // Solo hashear la contraseña si se proporcionó una nueva
         if ($request->filled('contraseña')) {
-            $request->validate([
-                'contraseña' => 'string|min:8',
-                'confirmar_contraseña' => 'same:contraseña'
-            ]);
-            
-            $administrador->update([
-                'contraseña' => Hash::make($request->contraseña)
-            ]);
+            $data['contraseña'] = Hash::make($validated['contraseña']);
         }
 
-        // Actualizar imagen si se proporciona
+        // Procesar nueva imagen si se subió
         if ($request->hasFile('imagen')) {
-            $path = $this->updateImage(
-                $request->file('imagen'),
-                $administrador->imagen,
-                self::TABLE_NAME,
-                $administrador->id
-            );
-            
-            $administrador->update(['imagen' => $path]);
+            if ($administrador->avatar && Storage::disk('public')->exists($administrador->avatar)) {
+                Storage::disk('public')->delete($administrador->avatar);
+            }
+
+            $data['avatar'] = $request->file('imagen')->store('administradores', 'public');
         }
+
+        $administrador->update($data);
 
         return redirect()->route('administradores.index')
             ->with('success', 'Administrador actualizado exitosamente.');
     }
 
     /**
-     * Eliminar administrador
+     * ELIMINAR - Solo un administrador MASTER puede eliminar cuentas
      */
-    public function destroy($id)
+    public function destroy(Administrador $administrador)
     {
-        $administrador = Administrador::findOrFail($id);
-        
-        // Eliminar imagen asociada
-        $this->deleteImage($administrador->imagen);
-        
+        $actual = Auth::guard('admin')->user();
+
+        if (!$actual || !$actual->esMaster()) {
+            abort(403, 'Solo un administrador MASTER puede eliminar administradores.');
+        }
+
+        if ($actual->id === $administrador->id) {
+            return redirect()->route('administradores.index')
+                ->with('error', 'No puedes eliminar tu propia cuenta de administrador.');
+        }
+
+        if ($administrador->esMaster() && Administrador::all()->filter->esMaster()->count() <= 1) {
+            return redirect()->route('administradores.index')
+                ->with('error', 'No se puede eliminar al último administrador MASTER.');
+        }
+
+        if ($administrador->avatar && Storage::disk('public')->exists($administrador->avatar)) {
+            Storage::disk('public')->delete($administrador->avatar);
+        }
+
         $administrador->delete();
 
         return redirect()->route('administradores.index')
             ->with('success', 'Administrador eliminado exitosamente.');
     }
-}  
+}

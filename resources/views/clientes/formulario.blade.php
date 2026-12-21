@@ -5,7 +5,7 @@
 @section('contenido')
 <section class="py-12 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <!-- Encabezado -->
         <div class="mb-10 text-center md:text-left md:flex md:items-center md:justify-between">
             <div>
@@ -22,7 +22,7 @@
                     Completa el formulario para registrar un nuevo cliente en el sistema
                 </p>
             </div>
-            <a href="{{ route('clientes.index') }}" 
+            <a href="{{ route('clientes.index') }}"
                class="mt-6 md:mt-0 inline-flex items-center px-6 py-3 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl shadow-lg text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
@@ -34,7 +34,7 @@
         <!-- Formulario -->
         <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-3xl">
             <div class="p-8 md:p-10">
-                
+
                 @if($errors->any())
                     <div class="mb-8 bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 border-l-8 border-red-500 rounded-2xl p-6 animate-pulse">
                         <div class="flex items-start">
@@ -58,7 +58,7 @@
                 <!-- IMPORTANTE: enctype="multipart/form-data" -->
                 <form action="{{ route('clientes.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
                     @csrf
-                    
+
                     <div class="grid lg:grid-cols-3 gap-8">
                         <!-- Columna Izquierda: Datos personales -->
                         <div class="lg:col-span-2 space-y-6">
@@ -70,7 +70,7 @@
                                     </svg>
                                     Información Personal
                                 </h3>
-                                
+
                                 <div class="grid md:grid-cols-2 gap-6">
                                     <div>
                                         <label for="nombres" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
@@ -82,9 +82,9 @@
                                                     <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
                                                 </svg>
                                             </div>
-                                            <input type="text" 
-                                                   id="nombres" 
-                                                   name="nombres" 
+                                            <input type="text"
+                                                   id="nombres"
+                                                   name="nombres"
                                                    value="{{ old('nombres') }}"
                                                    required
                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300"
@@ -102,9 +102,9 @@
                                                     <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
                                                 </svg>
                                             </div>
-                                            <input type="text" 
-                                                   id="apellidos" 
-                                                   name="apellidos" 
+                                            <input type="text"
+                                                   id="apellidos"
+                                                   name="apellidos"
                                                    value="{{ old('apellidos') }}"
                                                    required
                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all group-hover:border-blue-300"
@@ -123,7 +123,7 @@
                                     </svg>
                                     Información de Contacto
                                 </h3>
-                                
+
                                 <div class="grid md:grid-cols-2 gap-6">
                                     <div>
                                         <label for="correo" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
@@ -136,9 +136,9 @@
                                                     <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
                                                 </svg>
                                             </div>
-                                            <input type="email" 
-                                                   id="correo" 
-                                                   name="correo" 
+                                            <input type="email"
+                                                   id="correo"
+                                                   name="correo"
                                                    value="{{ old('correo') }}"
                                                    required
                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all group-hover:border-purple-300"
@@ -156,8 +156,8 @@
                                                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
                                                 </svg>
                                             </div>
-                                            <input type="text" 
-                                                   id="telefono" 
+                                            <input type="text"
+                                                   id="telefono"
                                                    name="telefono"
                                                    value="{{ old('telefono') }}"
                                                    class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all group-hover:border-purple-300"
@@ -175,10 +175,10 @@
                                     </svg>
                                     Dirección
                                 </h3>
-                                
+
                                 <div>
-                                    <textarea id="direccion" 
-                                              name="direccion" 
+                                    <textarea id="direccion"
+                                              name="direccion"
                                               rows="4"
                                               class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all resize-none"
                                               placeholder="Calle, número, colonia, ciudad, código postal...">{{ old('direccion') }}</textarea>
@@ -195,7 +195,7 @@
                                     </svg>
                                     Foto del Cliente
                                 </h3>
-                                
+
                                 <div class="space-y-6">
                                     <!-- Preview de imagen -->
                                     <div class="flex justify-center">
@@ -218,9 +218,9 @@
                                             Seleccionar Foto <span class="text-red-500 text-lg">*</span>
                                         </label>
                                         <div class="relative group">
-                                            <input type="file" 
-                                                   id="imagen" 
-                                                   name="imagen" 
+                                            <input type="file"
+                                                   id="imagen"
+                                                   name="imagen"  {{-- CORRECTO: se llama 'imagen' --}}
                                                    accept="image/jpeg,image/png,image/jpg"
                                                    required
                                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
@@ -259,11 +259,11 @@
 
                     <!-- Botones de acción -->
                     <div class="flex flex-col sm:flex-row justify-end gap-4 pt-8 border-t-2 border-gray-200 dark:border-gray-700">
-                        <a href="{{ route('clientes.index') }}" 
+                        <a href="{{ route('clientes.index') }}"
                            class="px-8 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg text-center">
                             Cancelar
                         </a>
-                        <button type="submit" 
+                        <button type="submit"
                                 class="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl flex items-center justify-center">
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
@@ -281,16 +281,16 @@
 function previewImage(input) {
     const preview = document.getElementById('previewImg');
     const placeholder = document.getElementById('previewPlaceholder');
-    
+
     if (input.files && input.files[0]) {
         const reader = new FileReader();
-        
+
         reader.onload = function(e) {
             preview.src = e.target.result;
             preview.classList.remove('hidden');
             placeholder.classList.add('hidden');
         }
-        
+
         reader.readAsDataURL(input.files[0]);
     }
 }

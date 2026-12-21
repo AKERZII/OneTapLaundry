@@ -1,7 +1,9 @@
-
-@import 'tailwindcss';
-@import "flowbite";
+@import "tailwindcss";
 @import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../views";
+@source "../js";
+@source "../node_modules/flowbite";
 
 /* Custom Styles */
 :root {

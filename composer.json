@@ -1,8 +1,8 @@
 {
-    "name": "laravel/laravel",
+    "name": "akerzii/one-tap-laundry",
     "type": "project",
-    "description": "The Laravel Framework.",
-    "keywords": ["framework", "laravel"],
+    "description": "Sistema de gestión para tintorería y lavandería: clientes, productos, catálogos y administradores con login tradicional y Google OAuth.",
+    "keywords": ["laravel", "tintoreria", "lavanderia", "gestion", "google-oauth", "socialite", "tailwindcss"],
     "license": "MIT",
     "require": {
         "php": "^8.1",
@@ -47,14 +47,14 @@
         ],
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
+        ],
+        "test": [
+            "@php artisan test"
         ]
     },
     "extra": {
         "branch-alias": {
             "dev-master": "10.x-dev"
-        },
-        "laravel": {
-            "dont-discover": []
         }
     },
     "config": {

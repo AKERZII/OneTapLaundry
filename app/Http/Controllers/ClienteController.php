@@ -4,117 +4,125 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use Illuminate\Http\Request;
-use App\Traits\ImageUploadTrait;
 use Illuminate\Support\Facades\Storage;
 
 class ClienteController extends Controller
 {
-    use ImageUploadTrait;
-
-    const TABLE_NAME = 'clientes';
-
+    /**
+     * LISTADO - Muestra todos los clientes
+     */
     public function index()
     {
-        $clientes = Cliente::all();
+        $clientes = Cliente::orderBy('id')->get();
+
         return view('clientes.listado', compact('clientes'));
     }
 
+    /**
+     * FORMULARIO CREAR
+     */
     public function create()
     {
         return view('clientes.formulario');
     }
 
+    /**
+     * GUARDAR - Procesa el formulario de creación
+     */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nombres' => 'required|string|max:100',
             'apellidos' => 'required|string|max:100',
-            'correo' => 'required|email|unique:clientes,correo|max:150',
-            'direccion' => 'nullable|string',
+            'correo' => 'required|email|max:150|unique:clientes,correo',
             'telefono' => 'nullable|string|max:20',
-            'imagen' => 'required|image|mimes:jpeg,png,jpg|max:2048'
+            'direccion' => 'nullable|string|max:255',
+            'imagen' => 'required|image|mimes:jpeg,png,jpg|max:2048',
         ], [
-            'imagen.required' => 'La foto del cliente es obligatoria',
-            'imagen.image' => 'El archivo debe ser una imagen',
-            'imagen.mimes' => 'La imagen debe ser JPG, PNG o JPEG',
-            'imagen.max' => 'La imagen no debe exceder 2MB'
+            'imagen.required' => 'La foto del cliente es obligatoria.',
         ]);
 
-        $cliente = Cliente::create([
-            'nombres' => $request->nombres,
-            'apellidos' => $request->apellidos,
-            'correo' => $request->correo,
-            'direccion' => $request->direccion,
-            'telefono' => $request->telefono
-        ]);
+        $data = [
+            'nombres' => $validated['nombres'],
+            'apellidos' => $validated['apellidos'],
+            'correo' => $validated['correo'],
+            'telefono' => $validated['telefono'] ?? null,
+            'direccion' => $validated['direccion'] ?? null,
+        ];
 
+        // Guardar imagen en la columna 'avatar'
         if ($request->hasFile('imagen')) {
-            $path = $this->uploadImage(
-                $request->file('imagen'),
-                self::TABLE_NAME,
-                $cliente->id
-            );
-            
-            $cliente->update(['imagen' => $path]);
+            $data['avatar'] = $request->file('imagen')->store('clientes', 'public');
         }
 
+        Cliente::create($data);
+
         return redirect()->route('clientes.index')
-            ->with('success', 'Cliente creado exitosamente con su foto.');
+            ->with('success', 'Cliente creado exitosamente.');
     }
 
-    public function show($id)
+    /**
+     * DETALLE
+     */
+    public function show(Cliente $cliente)
     {
-        $cliente = Cliente::findOrFail($id);
         return view('clientes.show', compact('cliente'));
     }
 
-    public function edit($id)
+    /**
+     * EDITAR
+     */
+    public function edit(Cliente $cliente)
     {
-        $cliente = Cliente::findOrFail($id);
         return view('clientes.edit', compact('cliente'));
     }
 
-    public function update(Request $request, $id)
+    /**
+     * ACTUALIZAR
+     */
+    public function update(Request $request, Cliente $cliente)
     {
-        $cliente = Cliente::findOrFail($id);
-        
-        $request->validate([
+        $validated = $request->validate([
             'nombres' => 'required|string|max:100',
             'apellidos' => 'required|string|max:100',
             'correo' => 'required|email|max:150|unique:clientes,correo,' . $cliente->id,
-            'direccion' => 'nullable|string',
             'telefono' => 'nullable|string|max:20',
-            'imagen' => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
+            'direccion' => 'nullable|string|max:255',
+            'imagen' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        $cliente->update([
-            'nombres' => $request->nombres,
-            'apellidos' => $request->apellidos,
-            'correo' => $request->correo,
-            'direccion' => $request->direccion,
-            'telefono' => $request->telefono
-        ]);
+        $data = [
+            'nombres' => $validated['nombres'],
+            'apellidos' => $validated['apellidos'],
+            'correo' => $validated['correo'],
+            'telefono' => $validated['telefono'] ?? null,
+            'direccion' => $validated['direccion'] ?? null,
+        ];
 
+        // Procesar nueva imagen si se subió
         if ($request->hasFile('imagen')) {
-            $path = $this->updateImage(
-                $request->file('imagen'),
-                $cliente->imagen,
-                self::TABLE_NAME,
-                $cliente->id
-            );
-            
-            $cliente->update(['imagen' => $path]);
+            if ($cliente->avatar && Storage::disk('public')->exists($cliente->avatar)) {
+                Storage::disk('public')->delete($cliente->avatar);
+            }
+
+            $data['avatar'] = $request->file('imagen')->store('clientes', 'public');
         }
+
+        $cliente->update($data);
 
         return redirect()->route('clientes.index')
             ->with('success', 'Cliente actualizado exitosamente.');
     }
 
-    public function destroy($id)
+    /**
+     * ELIMINAR
+     */
+    public function destroy(Cliente $cliente)
     {
-        $cliente = Cliente::findOrFail($id);
-        
-        $this->deleteImage($cliente->imagen);
+        if ($cliente->avatar && Storage::disk('public')->exists($cliente->avatar)) {
+            Storage::disk('public')->delete($cliente->avatar);
+        }
+
         $cliente->delete();
 
         return redirect()->route('clientes.index')

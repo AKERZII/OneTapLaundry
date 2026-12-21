@@ -9,15 +9,20 @@ return new class extends Migration
     public function up()
     {
         Schema::table('clientes', function (Blueprint $table) {
-            $table->timestamp('created_at')->nullable()->after('telefono');
-            $table->timestamp('updated_at')->nullable()->after('created_at');
+            // Verificar si la columna NO existe antes de agregarla
+            if (!Schema::hasColumn('clientes', 'avatar')) {
+                $table->string('avatar')->nullable()->after('telefono');
+            }
         });
     }
 
     public function down()
     {
         Schema::table('clientes', function (Blueprint $table) {
-            $table->dropColumn(['created_at', 'updated_at']);
+            // Verificar si la columna existe antes de eliminarla
+            if (Schema::hasColumn('clientes', 'avatar')) {
+                $table->dropColumn('avatar');
+            }
         });
     }
 };
