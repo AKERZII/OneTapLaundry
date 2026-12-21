@@ -1,5 +1,9 @@
 # OneTapLaundry
 
+Demo en vivo: **https://onetap-laundry.vercel.app**
+
+Para entrar usa el administrador de demostración: usuario `admin` y contraseña `password` (el botón de Google solo funciona si configuras credenciales OAuth propias).
+
 Sistema de gestión web para tintorerías y lavanderías construido con **Laravel 10**, **PHP 8.2**, **MySQL** y **Tailwind CSS 4**. Permite administrar clientes, productos/servicios, categorías, colores, tipos de prenda y cuentas de administrador desde un panel protegido, con acceso mediante usuario/contraseña o mediante **Google OAuth (Laravel Socialite)**.
 
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
