@@ -3,7 +3,7 @@
 @section('titulo', 'Mi Ubicación - Tintorería Profesional')
 
 @section('contenido')
-<section class="py-12 bg-gray-50 dark:bg-gray-900">
+<section class="map-page py-12 bg-gray-50 dark:bg-gray-900">
     <div class="container mx-auto px-4">
         <div class="mb-8">
             <div class="flex items-center justify-between">

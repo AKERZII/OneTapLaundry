@@ -1260,6 +1260,87 @@ hr, .divide-y > :not([hidden]) ~ :not([hidden]) {
     border-color: var(--line) !important;
 }
 
+/* ---------- Ubicación (mapa) ---------- */
+
+.map-page h1 {
+    font-size: clamp(2rem, 3.2vw, 2.6rem) !important;
+    margin-top: 8px;
+}
+
+.map-page h3 {
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-size: 20px !important;
+    color: var(--ink) !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.map-page [class*="text-blue-"],
+.map-page [class*="text-green-"],
+.map-page [class*="text-red-500"],
+.map-page [class*="text-purple-"],
+.map-page [class*="text-yellow-"] {
+    color: var(--gold-dark) !important;
+}
+
+.map-page .bg-blue-50,
+.map-page .bg-yellow-50,
+.map-page .bg-purple-50 {
+    background-color: var(--paper) !important;
+    border: 1px solid var(--line);
+    border-radius: 4px !important;
+}
+
+.map-page #refresh-location,
+.map-page #center-map {
+    background-color: var(--ink) !important;
+    color: #f6f1e6 !important;
+    border-radius: 4px !important;
+    padding: 10px 16px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+.map-page #add-marker {
+    background-color: var(--gold) !important;
+    color: var(--ink) !important;
+    border-radius: 4px !important;
+    padding: 10px 16px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+.map-page #clear-markers {
+    background-color: transparent !important;
+    color: #963420 !important;
+    border: 1px solid rgba(180, 65, 42, 0.45) !important;
+    border-radius: 4px !important;
+    padding: 10px 16px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+.map-page #refresh-location:hover,
+.map-page #center-map:hover {
+    background-color: #0c1c2c !important;
+}
+
+.map-page #add-marker:hover {
+    background-color: var(--gold-dark) !important;
+    color: #fff !important;
+}
+
+.map-page #clear-markers:hover {
+    background-color: #b4412a !important;
+    color: #fff !important;
+}
+
+.map-page #map {
+    border-radius: 6px !important;
+    border: 1px solid var(--line);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 991px) {
